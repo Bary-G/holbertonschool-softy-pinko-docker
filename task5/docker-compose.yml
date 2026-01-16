@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./back-end
+      dockerfile: Dockerfile
+    image: ubuntu:latest
+    ports:
+      - "5252:5252"
+
+  front:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    image: nginx:latest
+    ports:
+      - "4567:4567"
+  
+  proxy:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    image: nginx:latest
+    ports:
+      - "9000:9000"
